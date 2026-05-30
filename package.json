@@ -1,0 +1,32 @@
+{
+  "name": "gemini-deep-research-mcp",
+  "version": "1.0.0",
+  "description": "An MCP server that exposes the Gemini Deep Research agent to Claude Code as an escalation tier.",
+  "type": "module",
+  "bin": {
+    "gemini-deep-research-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test \"test/**/*.test.mjs\"",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@google/genai": "^2.7.0",
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.4.0"
+  }
+}

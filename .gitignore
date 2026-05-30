@@ -1,0 +1,6 @@
+node_modules/
+dist/
+deep-research-output/
+.env
+*.log
+.DS_Store

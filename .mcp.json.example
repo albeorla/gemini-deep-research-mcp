@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "gemini-deep-research": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["/ABSOLUTE/PATH/TO/gemini-deep-research-mcp/dist/index.js"],
+      "env": {
+        "GEMINI_API_KEY": "${GEMINI_API_KEY}"
+      }
+    }
+  }
+}
