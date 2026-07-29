@@ -42,6 +42,7 @@ web-browsing agent, and (d) the underlying API being beta and changing.
 │        ▼  (MCP tool calls)                                           │
 │  ┌──────────────── gemini-deep-research MCP server ──────────────┐   │
 │  │  index.ts   tool surface, bounded polling, cost gate          │   │
+│  │  poll.ts    interaction status -> caller payload (pure)       │   │
 │  │  safety.ts  secret-scan firewall (outbound)                   │   │
 │  │  gemini.ts  the ONLY code that touches the Gemini API/shape   │   │
 │  │  format.ts  steps[]/output_text -> markdown + charts to disk  │   │
@@ -199,6 +200,12 @@ strict isolation:
   strings, the follow-up model, cost bands, timeouts. A preview-date bump is a
   one-line edit here.
 - `safety.ts`, `format.ts`, `store.ts` are pure and independently testable.
+- **`poll.ts` maps an interaction status to what the caller sees.** It is a pure
+  function of (interaction, elapsed, outputDir), so every status branch
+  (completed report, plan awaiting approval, still running, failed, cancelled,
+  incomplete / budget-exceeded) is unit tested without a live API call.
+  `index.ts` keeps the bounded polling loop and the side effects (store writes,
+  MCP framing); `poll.ts` owns only the mapping.
 - `index.ts` is orchestration only: validate input, gate cost, scan for
   secrets, call `gemini.ts`, shape the response.
 

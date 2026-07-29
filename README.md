@@ -21,9 +21,11 @@ gemini-deep-research-mcp/
 │   ├── index.ts                  #   tool registration + transport
 │   ├── gemini.ts                 #   isolated Interactions API wrapper
 │   ├── constants.ts              #   model strings, costs, timings (patch point)
+│   ├── poll.ts                   #   interaction status -> caller payload
 │   ├── safety.ts                 #   secret-scan exfiltration guard
 │   ├── format.ts                 #   report extraction + charts-to-disk
 │   └── store.ts                  #   local job registry
+├── test/                         # node:test unit suite (npm test)
 └── claude-code/                  # copy these into your repo's .claude/
     ├── skills/deep-research/SKILL.md   # routing policy (the "brain")
     └── commands/                       # /deep-research, /dr-plan, /dr-status
@@ -56,6 +58,7 @@ git clone <this-repo> gemini-deep-research-mcp
 cd gemini-deep-research-mcp
 npm install
 npm run build        # compiles to dist/
+npm test             # unit suite (node:test), no API key or network needed
 ```
 
 Set your key:
@@ -63,6 +66,9 @@ Set your key:
 ```bash
 export GEMINI_API_KEY="..."   # or put it in your shell profile / secret manager
 ```
+
+The server reads `GEMINI_API_KEY` first and falls back to `GOOGLE_API_KEY` (the
+`@google/genai` SDK's conventional variable), so either one works.
 
 Smoke-test that the server starts (Ctrl-C to exit):
 
@@ -92,6 +98,15 @@ out of source control:
 
 Open Claude Code and run `/mcp` to approve the project-scoped server. Confirm
 the seven `deep_research_*` tools appear.
+
+To make the server available in every project instead of one repo, register it
+at user scope (this writes to `~/.claude.json`, so no `.mcp.json` is needed):
+
+```bash
+claude mcp add -s user gemini-deep-research \
+  -e GEMINI_API_KEY="$GEMINI_API_KEY" \
+  -- node /absolute/path/to/gemini-deep-research-mcp/dist/index.js
+```
 
 ## Deploy the skill and commands
 
